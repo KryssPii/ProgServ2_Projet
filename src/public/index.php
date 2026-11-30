@@ -71,7 +71,7 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     <span class="lang">Langue : 🇫🇷</span>
 
     <a class="logo" href="/">Proximusic</a>
-    <a class="btn" href="/login">Se connecter</a>
+    <a class="btn" href="./connexion.php">Se connecter</a>
 </header>
 <main class="container">
     <section>
