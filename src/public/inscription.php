@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
 
         try {
-            // Requête préparée : protège contre l'injection SQL
+            // Requête préparée
             $sql = "INSERT INTO users (pseudo, email, password)
                     VALUES (:pseudo, :email, :password)";
             $stmt = $pdo->prepare($sql);

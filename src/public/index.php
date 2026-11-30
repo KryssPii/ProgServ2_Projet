@@ -67,27 +67,50 @@ foreach ($commentManager->getByEvent(1) as $comment) {
 <head>
     <link rel="stylesheet" href="./css/style.css">
 </head>
-<header class="header">
-    <span class="lang">Langue : 🇫🇷</span>
-
-    <a class="logo" href="/">Proximusic</a>
-    <a class="btn" href="/login">Se connecter</a>
+<header>
+    <span class="langue">Langue : 🇫🇷</span>
+    <a class="logo" href="/">PROXIMUSIC</a>
+    <a class="connexion" href="connexion.php">Se connecter</a>
 </header>
-<main class="container">
+
+<main>
     <section>
         <h2>Nos découvertes de la semaine</h2>
-        <div class="discoveries">
-            <article class="discovery"><span class="tag">#popmélancolique</span>
-                <h3>Faustine</h3>
-            </article>
+        <div class="decouvertes">
+            <a class="carte" href="#">
+                <div class="visuel v1"></div>
+                <p>Faustine<br>#popmélancolique</p>
+            </a>
+            <a class="carte" href="#">
+                <div class="visuel v2"></div>
+                <p>Alcest<br>#blackgaze</p>
+            </a>
+            <a class="carte" href="#">
+                <div class="visuel v3"></div>
+                <p>Skelesys<br>#darkwave</p>
+            </a>
+            <a class="carte" href="#">
+                <div class="visuel v4"></div>
+                <p>Dibby<br>#rapengagé</p>
+            </a>
         </div>
     </section>
+
     <section>
-        <h2 id="incomming">Événements à venir</h2>
-        <ul class="events">
-            <li class="event"><span class="event__name">Leo Middea - Jazz Club, Lausanne</span><time class="event__date">11.12.26</time></li>
+        <h2>Événements à venir</h2>
+        <ul class="evenements">
+            <li><a class="evenement" href="#"><span class="nom">Portugal.The man – Docks, Lausanne</span><time>26.11.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Leo Middea – Jazz Club, Lausanne</span><time>11.12.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Duel de piano – Casino Théâtre, Rolle</span><time>13.10.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Nova Jazz – école nova jazz, Yverdon</span><time>05.10.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Pogo – Citron masqué, Yverdon</span><time>04.09.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">DarkTek – La bille, la Sarraz</span><time>20.05.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">A6iel – place du château, Orbe</span><time>19.08.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Noctil – L’Usine, Genève</span><time>11.04.26</time></a></li>
         </ul>
     </section>
 </main>
+
+<footer></footer>
 
 </html>
