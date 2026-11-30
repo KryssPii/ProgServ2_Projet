@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 $erreur = "";
 $message = "";
 
@@ -25,7 +27,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Vérification du mot de passe haché
         if ($user && password_verify($motDePasse, $user["password"])) {
-            $message = "Connexion réussie. Bonjour " . $user["pseudo"] . " !";
+            // Nouvel identifiant de session : protège contre la fixation de session
+            session_regenerate_id(true);
+            $_SESSION["user_id"] = (int) $user["id"];
+
+            header("Location: profil.php");
+            exit;
         } else {
             $erreur = "Adresse e-mail ou mot de passe incorrect.";
         }
