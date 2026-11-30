@@ -49,7 +49,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <title>Inscription - Proximusic</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
+<header>
+    <span class="langue">Langue : 🇫🇷</span>
+    <a class="logo" href="/">PROXIMUSIC</a>
+    <a class="connexion" href="connexion.php">Se connecter</a>
+</header>
 
 <body>
     <h1>Inscription</h1>
@@ -83,5 +89,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <p><a href="connexion.php">Déjà un compte ? Se connecter</a></p>
 </body>
+<footer>
+    <p>ceci est un projet dans le cadre d'un cours à la HEIG</p>
+</footer>
 
 </html>

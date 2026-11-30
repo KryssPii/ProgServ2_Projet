@@ -111,6 +111,8 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     </section>
 </main>
 
-<footer></footer>
+<footer>
+    <p>ceci est un projet dans le cadre d'un cours à la HEIG</p>
+</footer>
 
 </html>
