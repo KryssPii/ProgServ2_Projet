@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/i18n/language.php';
+
 session_start();
 
 $erreur = "";
@@ -9,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $motDePasse = $_POST["password"] ?? "";
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $motDePasse === "") {
-        $erreur = "Adresse e-mail ou mot de passe incorrect.";
+        $erreur = $t['error_login_invalid'];
     } else {
         $pdo = new PDO(
             "mysql:host=mariadb;port=3306;dbname=my_database;charset=utf8mb4",
@@ -34,21 +36,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             header("Location: profil.php");
             exit;
         } else {
-            $erreur = "Adresse e-mail ou mot de passe incorrect.";
+            $erreur = $t['error_login_invalid'];
         }
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
-    <title>Connexion - Proximusic</title>
+    <title><?= $t['login_title'] ?> - Proximusic</title>
 </head>
 
 <body>
-    <h1>Connexion</h1>
+    <!-- Un bouton par langue : envoie ?lang=xx à la page actuelle -->
+    <form method="GET">
+        <?= $t['language_label'] ?>
+        <button type="submit" name="lang" value="fr">FR</button>
+        <button type="submit" name="lang" value="en">EN</button>
+        <button type="submit" name="lang" value="de">DE</button>
+    </form>
+
+    <h1><?= $t['login_title'] ?></h1>
 
     <?php if ($erreur !== "") { ?>
         <p><?= htmlspecialchars($erreur) ?></p>
@@ -59,20 +69,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php } ?>
 
     <form action="connexion.php" method="POST">
-        <label for="email">Adresse e-mail :</label><br>
+        <label for="email"><?= $t['email_label'] ?></label><br>
         <input type="email" id="email" name="email" maxlength="100" required>
 
         <br><br>
 
-        <label for="password">Mot de passe :</label><br>
+        <label for="password"><?= $t['password_label'] ?></label><br>
         <input type="password" id="password" name="password" required>
 
         <br><br>
 
-        <button type="submit">Se connecter</button>
+        <button type="submit"><?= $t['login_button'] ?></button>
     </form>
 
-    <p><a href="inscription.php">Pas de compte ? S'inscrire</a></p>
+    <p><a href="inscription.php"><?= $t['login_no_account'] ?></a></p>
 </body>
 
 </html>

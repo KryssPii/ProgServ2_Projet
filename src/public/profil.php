@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/i18n/language.php';
+
 session_start();
 
 // Page réservée aux utilisateurs connectés
@@ -43,15 +45,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $token = $_POST["csrf_token"] ?? "";
 
     if (!hash_equals($_SESSION["csrf_token"], $token)) {
-        $erreur = "Requête invalide.";
+        $erreur = $t['error_invalid_request'];
     } elseif ($pseudo === "" || strlen($pseudo) > 25) {
-        $erreur = "Le pseudo est obligatoire (25 caractères maximum).";
+        $erreur = $t['error_pseudo_invalid'];
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
-        $erreur = "L'adresse e-mail n'est pas valide.";
+        $erreur = $t['error_email_invalid'];
     } elseif ($motDePasse !== "" && strlen($motDePasse) < 8) {
-        $erreur = "Le mot de passe doit contenir au moins 8 caractères.";
+        $erreur = $t['error_password_too_short'];
     } elseif (strlen($bio) > 500) {
-        $erreur = "La bio ne doit pas dépasser 500 caractères.";
+        $erreur = $t['error_bio_too_long'];
     } else {
         try {
             if ($motDePasse !== "") {
@@ -75,10 +77,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $stmt->execute();
 
             $user = ["pseudo" => $pseudo, "email" => $email, "bio" => $bio];
-            $message = "Profil mis à jour.";
+            $message = $t['profile_updated'];
         } catch (PDOException $e) {
             // Pseudo ou e-mail déjà utilisé (colonnes UNIQUE)
-            $erreur = "Ce pseudo ou cette adresse e-mail est déjà utilisé.";
+            $erreur = $t['error_already_used'];
         }
     }
 
@@ -102,22 +104,29 @@ $stmt->execute();
 $groupes = $stmt->fetchAll(PDO::FETCH_COLUMN);
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Votre profil - Proximusic</title>
+    <title><?= $t['profile_title'] ?> - Proximusic</title>
 </head>
 
 <body>
     <header>
         <a href="index.php">Proximusic</a>
-        <a href="deconnexion.php">Se déconnecter</a>
+        <a href="deconnexion.php"><?= $t['logout_button'] ?></a>
+        <!-- Un bouton par langue : envoie ?lang=xx à la page actuelle -->
+        <form method="GET">
+            <?= $t['language_label'] ?>
+            <button type="submit" name="lang" value="fr">FR</button>
+            <button type="submit" name="lang" value="en">EN</button>
+            <button type="submit" name="lang" value="de">DE</button>
+        </form>
     </header>
 
     <main>
-        <h1>Votre profil</h1>
+        <h1><?= $t['profile_title'] ?></h1>
 
         <?php if ($erreur !== "") { ?>
             <p><?= htmlspecialchars($erreur) ?></p>
@@ -131,40 +140,40 @@ $groupes = $stmt->fetchAll(PDO::FETCH_COLUMN);
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"]) ?>">
 
             <p>
-                <label for="pseudo">Pseudo</label><br>
+                <label for="pseudo"><?= $t['pseudo_label'] ?></label><br>
                 <input type="text" id="pseudo" name="pseudo" maxlength="25"
                     value="<?= htmlspecialchars($user["pseudo"]) ?>" required>
             </p>
 
             <p>
-                <label for="email">Email</label><br>
+                <label for="email"><?= $t['email_label'] ?></label><br>
                 <input type="email" id="email" name="email" maxlength="100"
                     value="<?= htmlspecialchars($user["email"]) ?>" required>
             </p>
 
             <p>
-                <label for="password">Mot de passe</label><br>
+                <label for="password"><?= $t['password_label'] ?></label><br>
                 <input type="password" id="password" name="password"
                     autocomplete="new-password" aria-describedby="password-help">
             </p>
-            <p id="password-help">Laisse ce champ vide pour conserver ton mot de passe.</p>
+            <p id="password-help"><?= $t['profile_password_help'] ?></p>
 
             <p>
-                <button type="submit">Sauvegarder</button>
+                <button type="submit"><?= $t['profile_save_button'] ?></button>
             </p>
 
             <p>
-                <label for="bio">Votre bio</label><br>
+                <label for="bio"><?= $t['profile_bio_label'] ?></label><br>
                 <textarea id="bio" name="bio" rows="10" cols="35" maxlength="500"
-                    placeholder="Votre bio..."><?= htmlspecialchars($user["bio"] ?? "") ?></textarea>
+                    placeholder="<?= $t['profile_bio_placeholder'] ?>"><?= htmlspecialchars($user["bio"] ?? "") ?></textarea>
             </p>
         </form>
 
         <section>
-            <h2>Vos groupes préférés</h2>
+            <h2><?= $t['profile_favorite_bands_title'] ?></h2>
 
             <?php if (empty($groupes)) { ?>
-                <p>Aucun groupe préféré pour le moment.</p>
+                <p><?= $t['profile_no_favorite_band'] ?></p>
             <?php } else { ?>
                 <ul>
                     <?php foreach ($groupes as $groupe) { ?>

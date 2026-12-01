@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/i18n/language.php';
+
 $erreur = "";
 $message = "";
 
@@ -9,11 +11,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Validation
     if ($pseudo === "" || strlen($pseudo) > 25) {
-        $erreur = "Le pseudo est obligatoire (25 caractères maximum).";
+        $erreur = $t['error_pseudo_invalid'];
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
-        $erreur = "L'adresse e-mail n'est pas valide.";
+        $erreur = $t['error_email_invalid'];
     } elseif (strlen($motDePasse) < 8) {
-        $erreur = "Le mot de passe doit contenir au moins 8 caractères.";
+        $erreur = $t['error_password_too_short'];
     } else {
         $pdo = new PDO(
             "mysql:host=mariadb;port=3306;dbname=my_database;charset=utf8mb4",
@@ -35,24 +37,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $stmt->bindValue(":password", $hash);
             $stmt->execute();
 
-            $message = "Compte créé. Tu peux te connecter.";
+            $message = $t['register_success'];
         } catch (PDOException $e) {
             // Pseudo ou e-mail déjà utilisé (colonnes UNIQUE)
-            $erreur = "Ce pseudo ou cette adresse e-mail est déjà utilisé.";
+            $erreur = $t['error_already_used'];
         }
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
-    <title>Inscription - Proximusic</title>
+    <title><?= $t['register_title'] ?> - Proximusic</title>
 </head>
 
 <body>
-    <h1>Inscription</h1>
+    <!-- Un bouton par langue : envoie ?lang=xx à la page actuelle -->
+    <form method="GET">
+        <?= $t['language_label'] ?>
+        <button type="submit" name="lang" value="fr">FR</button>
+        <button type="submit" name="lang" value="en">EN</button>
+        <button type="submit" name="lang" value="de">DE</button>
+    </form>
+
+    <h1><?= $t['register_title'] ?></h1>
 
     <?php if ($erreur !== "") { ?>
         <p><?= htmlspecialchars($erreur) ?></p>
@@ -63,25 +73,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php } ?>
 
     <form action="inscription.php" method="POST">
-        <label for="pseudo">Pseudo :</label><br>
+        <label for="pseudo"><?= $t['pseudo_label'] ?></label><br>
         <input type="text" id="pseudo" name="pseudo" maxlength="25" required>
 
         <br><br>
 
-        <label for="email">Adresse e-mail :</label><br>
+        <label for="email"><?= $t['email_label'] ?></label><br>
         <input type="email" id="email" name="email" maxlength="100" required>
 
         <br><br>
 
-        <label for="password">Mot de passe :</label><br>
+        <label for="password"><?= $t['password_label'] ?></label><br>
         <input type="password" id="password" name="password" required>
 
         <br><br>
 
-        <button type="submit">S'inscrire</button>
+        <button type="submit"><?= $t['register_button'] ?></button>
     </form>
 
-    <p><a href="connexion.php">Déjà un compte ? Se connecter</a></p>
+    <p><a href="connexion.php"><?= $t['register_has_account'] ?></a></p>
 </body>
 
 </html>
