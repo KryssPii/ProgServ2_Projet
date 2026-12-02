@@ -71,7 +71,7 @@ foreach ($commentManager->getByEvent(1) as $comment) {
 </head>
 <header class="header">
     <!-- Un bouton par langue -->
-    <form class="lang" method="GET">
+    <form class="langue" method="GET">
         <?= $t['language_label'] ?>
         <button type="submit" name="lang" value="fr">FR</button>
         <button type="submit" name="lang" value="en">EN</button>
@@ -79,21 +79,41 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     </form>
 
     <a class="logo" href="/">Proximusic</a>
-    <a class="btn" href="./connexion.php"><?= $t['login_button'] ?></a>
+    <a class="connexion" href="./connexion.php"><?= $t['login_button'] ?></a>
 </header>
-<main class="container">
+<main>
     <section>
         <h2><?= $t['home_discoveries_title'] ?></h2>
-        <div class="discoveries">
-            <article class="discovery"><span class="tag">#popmélancolique</span>
-                <h3>Faustine</h3>
-            </article>
+        <div class="decouvertes">
+            <a class="carte" href="#">
+                <div class="visuel v1"></div>
+                <p>Faustine<br>#popmélancolique</p>
+            </a>
+            <a class="carte" href="#">
+                <div class="visuel v2"></div>
+                <p>Alcest<br>#blackgaze</p>
+            </a>
+            <a class="carte" href="#">
+                <div class="visuel v3"></div>
+                <p>Skelesys<br>#darkwave</p>
+            </a>
+            <a class="carte" href="#">
+                <div class="visuel v4"></div>
+                <p>Dibby<br>#rapengagé</p>
+            </a>
         </div>
     </section>
     <section>
         <h2 id="incomming"><?= $t['home_events_title'] ?></h2>
-        <ul class="events">
-            <li class="event"><span class="event__name">Leo Middea - Jazz Club, Lausanne</span><time class="event__date">11.12.26</time></li>
+        <ul class="evenements">
+            <li><a class="evenement" href="#"><span class="nom">Portugal.The man – Docks, Lausanne</span><time>26.11.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Leo Middea – Jazz Club, Lausanne</span><time>11.12.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Duel de piano – Casino Théâtre, Rolle</span><time>13.10.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Nova Jazz – école nova jazz, Yverdon</span><time>05.10.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Pogo – Citron masqué, Yverdon</span><time>04.09.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">DarkTek – La bille, la Sarraz</span><time>20.05.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">A6iel – place du château, Orbe</span><time>19.08.26</time></a></li>
+            <li><a class="evenement" href="#"><span class="nom">Noctil – L’Usine, Genève</span><time>11.04.26</time></a></li>
         </ul>
     </section>
 </main>
