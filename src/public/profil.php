@@ -111,19 +111,21 @@ $groupes = $stmt->fetchAll(PDO::FETCH_COLUMN);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/style.css">
     <title><?= $t['profile_title'] ?> - Proximusic</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
-    <header>
-        <a class="logo" href="index.php">Proximusic</a>
-        <a class="button" href="deconnexion.php"><?= $t['logout_button'] ?></a>
+    <header class="header">
         <!-- Un bouton par langue : envoie ?lang=xx à la page actuelle -->
-        <form method="GET">
+        <form class="langue" method="GET">
             <?= $t['language_label'] ?>
             <button class="button" type="submit" name="lang" value="fr">FR</button>
             <button class="button" type="submit" name="lang" value="en">EN</button>
             <button class="button" type="submit" name="lang" value="de">DE</button>
         </form>
+
+        <a class="logo" href="index.php">Proximusic</a>
+        <a class="button" href="deconnexion.php"><?= $t['logout_button'] ?></a>
     </header>
 
     <main>
