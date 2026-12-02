@@ -47,17 +47,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <title><?= $t['login_title'] ?> - Proximusic</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
-
-<body>
-    <!-- Un bouton par langue : envoie ?lang=xx à la page actuelle -->
-    <form method="GET">
+<header class="header">
+    <!-- Un bouton par langue -->
+    <form class="langue" method="GET">
         <?= $t['language_label'] ?>
-        <button type="submit" name="lang" value="fr">FR</button>
-        <button type="submit" name="lang" value="en">EN</button>
-        <button type="submit" name="lang" value="de">DE</button>
+        <button class="button" type="submit" name="lang" value="fr">FR</button>
+        <button class="button" type="submit" name="lang" value="en">EN</button>
+        <button class="button" type="submit" name="lang" value="de">DE</button>
     </form>
 
+    <a class="logo" href="/">Proximusic</a>
+    <a class="button" href="./connexion.php"><?= $t['login_button'] ?></a>
+</header>
+
+<body>
     <h1><?= $t['login_title'] ?></h1>
 
     <?php if ($erreur !== "") { ?>

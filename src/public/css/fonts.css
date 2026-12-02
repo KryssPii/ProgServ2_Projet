@@ -1,1 +1,12 @@
-@import url(../../fonts/Anonymous\ Pro.ttf);
+@font-face {
+	font-family: "Anonymous Pro";
+	src: url(../../fonts/Anonymous\ Pro.ttf);
+}
+@font-face {
+	font-family: "Inter";
+	src: url(../../fonts/Inter_24pt-Regular.ttf);
+}
+@font-face {
+	font-family: "Bebas Neue";
+	src: url(../../fonts/BebasNeue-Regular.woff);
+}
