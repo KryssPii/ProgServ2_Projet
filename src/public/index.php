@@ -73,13 +73,13 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     <!-- Un bouton par langue -->
     <form class="langue" method="GET">
         <?= $t['language_label'] ?>
-        <button type="submit" name="lang" value="fr">FR</button>
-        <button type="submit" name="lang" value="en">EN</button>
-        <button type="submit" name="lang" value="de">DE</button>
+        <button class="button" type="submit" name="lang" value="fr">FR</button>
+        <button class="button" type="submit" name="lang" value="en">EN</button>
+        <button class="button" type="submit" name="lang" value="de">DE</button>
     </form>
 
     <a class="logo" href="/">Proximusic</a>
-    <a class="connexion" href="./connexion.php"><?= $t['login_button'] ?></a>
+    <a class="button" href="./connexion.php"><?= $t['login_button'] ?></a>
 </header>
 <main>
     <section>
@@ -105,6 +105,7 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     </section>
     <section>
         <h2 id="incomming"><?= $t['home_events_title'] ?></h2>
+        <!-- PlaceHolder d'example -->
         <ul class="evenements">
             <li><a class="evenement" href="#"><span class="nom">Portugal.The man – Docks, Lausanne</span><time>26.11.26</time></a></li>
             <li><a class="evenement" href="#"><span class="nom">Leo Middea – Jazz Club, Lausanne</span><time>11.12.26</time></a></li>
@@ -117,5 +118,8 @@ foreach ($commentManager->getByEvent(1) as $comment) {
         </ul>
     </section>
 </main>
+<footer>
+    <p>Ceci est un site fictive dans le cadre d'un cours</p>
+</footer>
 
 </html>
