@@ -2,8 +2,11 @@
 
 // permet d'afficher les tableau de manière simple
 function displayTable($lignes) {
+    // $t est défini dans i18n/language.php
+    global $t;
+
     if (empty($lignes)) {
-        echo '<p>Aucun résultat</p>';
+        echo '<p>' . $t['no_result'] . '</p>';
         return;
     }
 

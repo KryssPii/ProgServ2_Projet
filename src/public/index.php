@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/i18n/language.php';
+
 require_once __DIR__ . '/Classes/Event.php';
 require_once __DIR__ . '/Classes/Favorite.php';
 require_once __DIR__ . '/Classes/Comment.php';
@@ -62,20 +64,26 @@ foreach ($commentManager->getByEvent(1) as $comment) {
 
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <header class="header">
-    <span class="lang">Langue : 🇫🇷</span>
+    <!-- Un bouton par langue -->
+    <form class="lang" method="GET">
+        <?= $t['language_label'] ?>
+        <button type="submit" name="lang" value="fr">FR</button>
+        <button type="submit" name="lang" value="en">EN</button>
+        <button type="submit" name="lang" value="de">DE</button>
+    </form>
 
     <a class="logo" href="/">Proximusic</a>
-    <a class="btn" href="./connexion.php">Se connecter</a>
+    <a class="btn" href="./connexion.php"><?= $t['login_button'] ?></a>
 </header>
 <main class="container">
     <section>
-        <h2>Nos découvertes de la semaine</h2>
+        <h2><?= $t['home_discoveries_title'] ?></h2>
         <div class="discoveries">
             <article class="discovery"><span class="tag">#popmélancolique</span>
                 <h3>Faustine</h3>
@@ -83,7 +91,7 @@ foreach ($commentManager->getByEvent(1) as $comment) {
         </div>
     </section>
     <section>
-        <h2 id="incomming">Événements à venir</h2>
+        <h2 id="incomming"><?= $t['home_events_title'] ?></h2>
         <ul class="events">
             <li class="event"><span class="event__name">Leo Middea - Jazz Club, Lausanne</span><time class="event__date">11.12.26</time></li>
         </ul>
