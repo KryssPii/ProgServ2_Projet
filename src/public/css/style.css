@@ -158,3 +158,9 @@ footer {
 footer > p {
 	text-align: center;
 }
+footer {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: clamp(0.6rem, 1vw, 0.9rem);
+}
