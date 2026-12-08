@@ -40,19 +40,24 @@ foreach ($eventManager->getAll() as $event) {
     ];
 }
 
+$isLoggedIn = isset($_SESSION["user_id"]);
+$isAdmin = $isLoggedIn && ($_SESSION["role"] ?? "") === "admin";
+
 $favorites = [];
 
-foreach ($favoriteManager->getByUser(1) as $favorite) {
-    $event = $eventManager->getById($favorite->getIdEvent());
+if ($isLoggedIn) {
+    foreach ($favoriteManager->getByUser((int) $_SESSION["user_id"]) as $favorite) {
+        $event = $eventManager->getById($favorite->getIdEvent());
 
-    if ($event !== null) {
-        $favorites[] = [
-            'ID' => $event->getId(),
-            'Titre' => $event->getTitre(),
-            'Date' => $event->getDateEvenement(),
-            'Ville' => $event->getVille(),
-            'Lieu' => $event->getLieu()
-        ];
+        if ($event !== null) {
+            $favorites[] = [
+                'ID' => $event->getId(),
+                'Titre' => $event->getTitre(),
+                'Date' => $event->getDateEvenement(),
+                'Ville' => $event->getVille(),
+                'Lieu' => $event->getLieu()
+            ];
+        }
     }
 }
 $comments = [];
@@ -84,9 +89,13 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     <a class="logo" href="/">Proximusic</a>
     <?php if ($isLoggedIn) { ?>
         <a class="btn" href="./profil.php"><?= $t['profile_link'] ?></a>
+        <?php if ($isAdmin) { ?>
+            <a class="btn" href="./admin.php">Admin</a>
+        <?php } ?>
     <?php } else { ?>
         <a class="btn" href="./connexion.php"><?= $t['login_button'] ?></a>
     <?php } ?>
+
 </header>
 <main class="container">
     <section>

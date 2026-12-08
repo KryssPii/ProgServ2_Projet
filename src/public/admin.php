@@ -40,44 +40,62 @@ $stmt = $pdo->query("SELECT id, pseudo, email, role FROM users ORDER BY id");
 $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Administration - Proximusic</title>
 </head>
 
 <body>
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Pseudo</th>
-            <th>E-mail</th>
-            <th>Rôle</th>
-            <th></th>
-        </tr>
-        <?php foreach ($users as $u) { ?>
-            <tr>
-                <td><?= (int) $u["id"] ?></td>
-                <td><?= htmlspecialchars($u["pseudo"]) ?></td>
-                <td><?= htmlspecialchars($u["email"]) ?></td>
-                <td><?= htmlspecialchars($u["role"]) ?></td>
-                <td>
-                    <?php if ($u["role"] !== "admin") { ?>
-                        <form method="POST" action="admin.php">
-                            <input type="hidden" name="user_id" value="<?= (int) $u["id"] ?>">
-                            <select name="role">
-                                <option value="guest" <?= $u["role"] === "guest" ? "selected" : "" ?>>guest</option>
-                                <option value="artist" <?= $u["role"] === "artist" ? "selected" : "" ?>>artist</option>
-                            </select>
-                            <button type="submit">Modifier</button>
-                        </form>
-                    <?php } ?>
-                </td>
-            </tr>
+    <header>
+        <a href="index.php">Proximusic</a>
+        <a href="profil.php"><?= $t['profile_link'] ?></a>
+        <a href="deconnexion.php"><?= $t['logout_button'] ?></a>
+    </header>
+
+    <main>
+        <h1>Gestion des utilisateurs</h1>
+
+        <?php if ($erreur !== "") { ?>
+            <p><?= htmlspecialchars($erreur) ?></p>
         <?php } ?>
-    </table>
+
+        <?php if ($message !== "") { ?>
+            <p><?= htmlspecialchars($message) ?></p>
+        <?php } ?>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Pseudo</th>
+                <th>E-mail</th>
+                <th>Rôle</th>
+                <th></th>
+            </tr>
+            <?php foreach ($users as $u) { ?>
+                <tr>
+                    <td><?= (int) $u["id"] ?></td>
+                    <td><?= htmlspecialchars($u["pseudo"]) ?></td>
+                    <td><?= htmlspecialchars($u["email"]) ?></td>
+                    <td><?= htmlspecialchars($u["role"]) ?></td>
+                    <td>
+                        <?php if ($u["role"] !== "admin") { ?>
+                            <form method="POST" action="admin.php">
+                                <input type="hidden" name="user_id" value="<?= (int) $u["id"] ?>">
+                                <select name="role">
+                                    <option value="guest" <?= $u["role"] === "guest" ? "selected" : "" ?>>guest</option>
+                                    <option value="artist" <?= $u["role"] === "artist" ? "selected" : "" ?>>artist</option>
+                                </select>
+                                <button type="submit">Modifier</button>
+                            </form>
+                        <?php } ?>
+                    </td>
+                </tr>
+            <?php } ?>
+        </table>
+    </main>
 </body>
 
 </html>

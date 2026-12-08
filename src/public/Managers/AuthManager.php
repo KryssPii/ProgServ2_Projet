@@ -67,7 +67,7 @@ class AuthManager implements AuthManagerInterface {
         }
 
         if (!$this->hasRole(...$roles)) {
-            http_response_code(403);
+            header("Location: 403.php");
             exit;
         }
     }
