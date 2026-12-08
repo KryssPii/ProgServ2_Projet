@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once __DIR__ . '/i18n/language.php';
 
 require_once __DIR__ . '/Classes/Event.php';
@@ -20,7 +21,7 @@ $pdo = new PDO(
     'username',
     'password'
 );
-
+$isLoggedIn = isset($_SESSION["user_id"]);
 $eventManager = new EventManager($pdo);
 $favoriteManager = new FavoriteManager($pdo);
 $commentManager = new CommentManager($pdo);
@@ -79,7 +80,11 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     </form>
 
     <a class="logo" href="/">Proximusic</a>
-    <a class="btn" href="./connexion.php"><?= $t['login_button'] ?></a>
+    <?php if ($isLoggedIn) { ?>
+        <a class="btn" href="./profil.php"><?= $t['profile_link'] ?></a>
+    <?php } else { ?>
+        <a class="btn" href="./connexion.php"><?= $t['login_button'] ?></a>
+    <?php } ?>
 </header>
 <main class="container">
     <section>

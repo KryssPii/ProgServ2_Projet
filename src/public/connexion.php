@@ -1,7 +1,23 @@
 <?php
 require_once __DIR__ . '/i18n/language.php';
+require_once __DIR__ . '/Interfaces/AuthManagerInterface.php';
+require_once __DIR__ . '/Managers/AuthManager.php';
 
-session_start();
+$pdo = new PDO(
+    "mysql:host=mariadb;port=3306;dbname=my_database;charset=utf8mb4",
+    "username",
+    "password"
+);
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+$auth = new AuthManager($pdo);
+$auth->start();
+
+// Déjà connecté : pas besoin de revoir le formulaire
+if ($auth->isLoggedIn()) {
+    header("Location: profil.php");
+    exit;
+}
 
 $erreur = "";
 $message = "";
@@ -12,32 +28,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $motDePasse === "") {
         $erreur = $t['error_login_invalid'];
+    } elseif ($auth->login($email, $motDePasse)) {
+        header("Location: profil.php");
+        exit;
     } else {
-        $pdo = new PDO(
-            "mysql:host=mariadb;port=3306;dbname=my_database;charset=utf8mb4",
-            "username",
-            "password"
-        );
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-        // Requête préparée : protège contre l'injection SQL
-        $sql = "SELECT id, pseudo, password FROM users WHERE email = :email";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(":email", $email);
-        $stmt->execute();
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        // Vérification du mot de passe haché
-        if ($user && password_verify($motDePasse, $user["password"])) {
-            // Nouvel identifiant de session : protège contre la fixation de session
-            session_regenerate_id(true);
-            $_SESSION["user_id"] = (int) $user["id"];
-
-            header("Location: profil.php");
-            exit;
-        } else {
-            $erreur = $t['error_login_invalid'];
-        }
+        $erreur = $t['error_login_invalid'];
     }
 }
 ?>
