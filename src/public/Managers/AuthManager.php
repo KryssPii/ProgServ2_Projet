@@ -43,7 +43,7 @@ class AuthManager implements AuthManagerInterface {
 
     public function isLoggedIn(): bool {
         $this->start();
-        return isset($_SESSION["user_id"]);
+        return isset($_SESSION["user_id"], $_SESSION["role"]);
     }
 
     public function getUserId(): ?int {
@@ -67,7 +67,7 @@ class AuthManager implements AuthManagerInterface {
         }
 
         if (!$this->hasRole(...$roles)) {
-            header("Location: index.php");
+            http_response_code(403);
             exit;
         }
     }

@@ -1,23 +1,21 @@
 <?php
 require_once __DIR__ . '/i18n/language.php';
-
-session_start();
-
-// Page réservée aux utilisateurs connectés
-if (!isset($_SESSION["user_id"])) {
-    header("Location: connexion.php");
-    exit;
-}
-
-$userId = (int) $_SESSION["user_id"];
-$erreur = "";
-$message = "";
+require_once __DIR__ . '/Managers/AuthManager.php';
 
 $pdo = new PDO(
     "mysql:host=mariadb;port=3306;dbname=my_database;charset=utf8mb4",
     "username",
     "password"
 );
+$auth = new AuthManager($pdo);
+$auth->requireRole('guest', 'artist', 'admin');
+$userId = $auth->getUserId();
+
+$userId = (int) $_SESSION["user_id"];
+$erreur = "";
+$message = "";
+
+
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // Jeton CSRF propre à la session

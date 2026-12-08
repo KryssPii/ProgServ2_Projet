@@ -13,6 +13,7 @@ require_once __DIR__ . '/Interfaces/CommentManagerInterface.php';
 require_once __DIR__ . '/Managers/EventManager.php';
 require_once __DIR__ . '/Managers/FavoriteManager.php';
 require_once __DIR__ . '/Managers/CommentManager.php';
+require_once __DIR__ . '/Managers/AuthManager.php';
 
 require_once __DIR__ . '/request.php';
 
@@ -21,7 +22,8 @@ $pdo = new PDO(
     'username',
     'password'
 );
-$isLoggedIn = isset($_SESSION["user_id"]);
+$auth = new AuthManager($pdo);
+$isLoggedIn = $auth->isLoggedIn();
 $eventManager = new EventManager($pdo);
 $favoriteManager = new FavoriteManager($pdo);
 $commentManager = new CommentManager($pdo);
