@@ -12,3 +12,6 @@ Thumbs.db
 
 # Folder config file
 [Dd]esktop.ini
+
+# Configuration de production
+src/public/config.php

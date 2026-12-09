@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/i18n/language.php';
 
 $erreur = "";
@@ -17,11 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif (strlen($motDePasse) < 8) {
         $erreur = $t['error_password_too_short'];
     } else {
-        $pdo = new PDO(
-            "mysql:host=mariadb;port=3306;dbname=my_database;charset=utf8mb4",
-            "username",
-            "password"
-        );
+        $pdo = getPdo();
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         // Hachage du mot de passe
