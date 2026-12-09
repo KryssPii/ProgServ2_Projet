@@ -241,7 +241,6 @@ L’application doit être protégée contre les attaques web courantes.
 - Utiliser PDO et des requêtes préparées pour toutes les requêtes SQL afin de prévenir les injections SQL.
 - Valider les données côté serveur pour tous les formulaires.
 - Échapper les données affichées dans le HTML avec une fonction adaptée, par exemple `htmlspecialchars()`, afin de prévenir les attaques XSS.
-- Utiliser des jetons CSRF pour les formulaires modifiant des données : inscription, connexion si retenu, création/modification/suppression de concert, favoris, commentaires et administration.
 - Hacher les mots de passe avec `password_hash()` ; ne jamais les stocker, afficher ou envoyer en clair.
 - Régénérer l’identifiant de session après une connexion réussie.
 - Configurer les cookies de session de façon sécurisée (`HttpOnly`, `Secure` en HTTPS, `SameSite`).
