@@ -1,6 +1,8 @@
-INSERT INTO users (pseudo, email, role, password, bio) VALUES
-    ('alice', 'alice@example.com', 'guest',  'hash_alice', NULL),
-    ('bob',   'bob@example.com',   'artist', 'hash_bob',   'Guitariste à Lausanne');
+DROP TABLE users;
+INSERT INTO users (pseudo, email, role, password, date_creation, bio) VALUES
+    ('alice', 'alice@example.com', 'guest',  '$2y$12$9GTcilk4HrLh6gajfzRHy.Vi7aSPkKt8DCHFN/c0.5erlUzkMN5uK', '2026-12-08', NULL),
+    ('bob',   'bob@example.com',   'artist', '$2y$12$9GTcilk4HrLh6gajfzRHy.Vi7aSPkKt8DCHFN/c0.5erlUzkMN5uK', '2026-12-08', 'Guitariste à Lausanne'),
+    ('admin', 'admin@example.com', 'admin',  '$2y$12$9GTcilk4HrLh6gajfzRHy.Vi7aSPkKt8DCHFN/c0.5erlUzkMN5uK', '2026-12-08', NULL);
 
 INSERT INTO events (id_role, titre, description, date_evenement, ville, lieu) VALUES
     (2, 'Concert acoustique', 'Soirée guitare et voix', '2026-11-20', 'Lausanne', 'Café du Grütli'),

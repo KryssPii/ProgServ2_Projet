@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once __DIR__ . '/i18n/language.php';
 
 require_once __DIR__ . '/Classes/Event.php';
@@ -12,6 +13,7 @@ require_once __DIR__ . '/Interfaces/CommentManagerInterface.php';
 require_once __DIR__ . '/Managers/EventManager.php';
 require_once __DIR__ . '/Managers/FavoriteManager.php';
 require_once __DIR__ . '/Managers/CommentManager.php';
+require_once __DIR__ . '/Managers/AuthManager.php';
 
 require_once __DIR__ . '/request.php';
 
@@ -20,7 +22,8 @@ $pdo = new PDO(
     'username',
     'password'
 );
-
+$auth = new AuthManager($pdo);
+$isLoggedIn = $auth->isLoggedIn();
 $eventManager = new EventManager($pdo);
 $favoriteManager = new FavoriteManager($pdo);
 $commentManager = new CommentManager($pdo);
@@ -37,19 +40,24 @@ foreach ($eventManager->getAll() as $event) {
     ];
 }
 
+$isLoggedIn = isset($_SESSION["user_id"]);
+$isAdmin = $isLoggedIn && ($_SESSION["role"] ?? "") === "admin";
+
 $favorites = [];
 
-foreach ($favoriteManager->getByUser(1) as $favorite) {
-    $event = $eventManager->getById($favorite->getIdEvent());
+if ($isLoggedIn) {
+    foreach ($favoriteManager->getByUser((int) $_SESSION["user_id"]) as $favorite) {
+        $event = $eventManager->getById($favorite->getIdEvent());
 
-    if ($event !== null) {
-        $favorites[] = [
-            'ID' => $event->getId(),
-            'Titre' => $event->getTitre(),
-            'Date' => $event->getDateEvenement(),
-            'Ville' => $event->getVille(),
-            'Lieu' => $event->getLieu()
-        ];
+        if ($event !== null) {
+            $favorites[] = [
+                'ID' => $event->getId(),
+                'Titre' => $event->getTitre(),
+                'Date' => $event->getDateEvenement(),
+                'Ville' => $event->getVille(),
+                'Lieu' => $event->getLieu()
+            ];
+        }
     }
 }
 $comments = [];
@@ -79,7 +87,15 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     </form>
 
     <a class="logo" href="/">Proximusic</a>
-    <a class="btn" href="./connexion.php"><?= $t['login_button'] ?></a>
+    <?php if ($isLoggedIn) { ?>
+        <a class="btn" href="./profil.php"><?= $t['profile_link'] ?></a>
+        <?php if ($isAdmin) { ?>
+            <a class="btn" href="./admin.php">Admin</a>
+        <?php } ?>
+    <?php } else { ?>
+        <a class="btn" href="./connexion.php"><?= $t['login_button'] ?></a>
+    <?php } ?>
+
 </header>
 <main class="container">
     <section>

@@ -37,6 +37,7 @@ $translations = [
         'profile_favorite_bands_title' => 'Vos groupes préférés',
         'profile_no_favorite_band' => 'Aucun groupe préféré pour le moment.',
         'profile_updated' => 'Profil mis à jour.',
+        'profile_link' => 'Mon profil',
 
         // Error messages
         'error_login_invalid' => 'Adresse e-mail ou mot de passe incorrect.',
@@ -80,6 +81,7 @@ $translations = [
         'profile_favorite_bands_title' => 'Your favorite bands',
         'profile_no_favorite_band' => 'No favorite band yet.',
         'profile_updated' => 'Profile updated.',
+        'profile_link' => 'My profil',
 
         // Error messages
         'error_login_invalid' => 'Incorrect email address or password.',
@@ -123,6 +125,7 @@ $translations = [
         'profile_favorite_bands_title' => 'Deine Lieblingsbands',
         'profile_no_favorite_band' => 'Noch keine Lieblingsband.',
         'profile_updated' => 'Profil aktualisiert.',
+        'profile_link' => 'Mein Profil',
 
         // Error messages
         'error_login_invalid' => 'E-Mail-Adresse oder Passwort falsch.',

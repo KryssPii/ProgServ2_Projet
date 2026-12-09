@@ -1,9 +1,14 @@
 <?php
-session_start();
+require_once __DIR__ . '/Interfaces/AuthManagerInterface.php';
+require_once __DIR__ . '/Managers/AuthManager.php';
 
-// Vide puis détruit la session
-$_SESSION = [];
-session_destroy();
+$pdo = new PDO(
+    "mysql:host=mariadb;port=3306;dbname=my_database;charset=utf8mb4",
+    "username",
+    "password"
+);
+$auth = new AuthManager($pdo);
+$auth->logout();
 
-header("Location: connexion.php");
+header("Location: index.php");
 exit;

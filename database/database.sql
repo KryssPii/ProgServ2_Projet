@@ -7,7 +7,7 @@ CREATE TABLE users (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     pseudo        VARCHAR(25)  NOT NULL UNIQUE,
     email         VARCHAR(100) NOT NULL UNIQUE,
-    role          ENUM('guest', 'artist') NOT NULL DEFAULT 'guest',
+    role          ENUM('guest', 'artist', 'admin') NOT NULL DEFAULT 'guest',
     password      VARCHAR(255) NOT NULL, 
     date_creation DATE NOT NULL DEFAULT CURRENT_DATE,
     bio           VARCHAR(500)
