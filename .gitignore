@@ -12,3 +12,6 @@ Thumbs.db
 
 # Folder config file
 [Dd]esktop.ini
+
+# Fichiers de configuration
+mail.ini

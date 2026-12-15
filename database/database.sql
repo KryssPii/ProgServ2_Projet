@@ -16,15 +16,12 @@ CREATE TABLE users (
 CREATE TABLE events (
     id             INT AUTO_INCREMENT PRIMARY KEY,
     id_role        INT          NOT NULL, 
-    titre            VARCHAR(150) NOT NULL,
-    description      VARCHAR(500) NOT NULL,
-    date_evenement   DATETIME     NOT NULL,
-    ville            VARCHAR(100) NOT NULL,
-    lieu             VARCHAR(150) NOT NULL,
-    adresse          VARCHAR(255),
-    image            VARCHAR(255),
-    lien_reservation VARCHAR(255),
-    date_creation    DATE         NOT NULL DEFAULT CURRENT_DATE,
+    titre          VARCHAR(50)  NOT NULL,
+    description    VARCHAR(500),
+    date_evenement DATE         NOT NULL,
+    ville          VARCHAR(50)  NOT NULL,
+    lieu           VARCHAR(50)  NOT NULL,
+    date_creation  DATE         NOT NULL DEFAULT CURRENT_DATE,
     FOREIGN KEY (id_role) REFERENCES users(id) ON DELETE CASCADE
 );
  

@@ -9,8 +9,7 @@ class EventManager implements EventManagerInterface {
 
     public function add(Event $event): int {
         $statement = $this->pdo->prepare(
-            'INSERT INTO events (id_role, titre, description, date_evenement, ville, lieu, adresse, image, lien_reservation)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            'INSERT INTO events (id_role, titre, description, date_evenement, ville, lieu) VALUES (?, ?, ?, ?, ?, ?)'
         );
         $statement->execute([
             $event->getIdArtiste(),
@@ -18,10 +17,7 @@ class EventManager implements EventManagerInterface {
             $event->getDescription(),
             $event->getDateEvenement(),
             $event->getVille(),
-            $event->getLieu(),
-            $event->getAdresse(),
-            $event->getImage(),
-            $event->getLienReservation()
+            $event->getLieu()
         ]);
 
         return (int) $this->pdo->lastInsertId();
@@ -68,10 +64,7 @@ class EventManager implements EventManagerInterface {
         }
 
         $statement = $this->pdo->prepare(
-            'UPDATE events
-             SET id_role = ?, titre = ?, description = ?, date_evenement = ?, ville = ?, lieu = ?,
-                 adresse = ?, image = ?, lien_reservation = ?
-             WHERE id = ?'
+            'UPDATE events SET id_role = ?, titre = ?, description = ?, date_evenement = ?, ville = ?, lieu = ? WHERE id = ?'
         );
 
         return $statement->execute([
@@ -81,9 +74,6 @@ class EventManager implements EventManagerInterface {
             $event->getDateEvenement(),
             $event->getVille(),
             $event->getLieu(),
-            $event->getAdresse(),
-            $event->getImage(),
-            $event->getLienReservation(),
             $event->getId()
         ]);
     }
@@ -103,10 +93,7 @@ class EventManager implements EventManagerInterface {
             $row['description'] ?? '',
             $row['date_evenement'],
             $row['ville'],
-            $row['lieu'],
-            $row['adresse'],
-            $row['image'],
-            $row['lien_reservation']
+            $row['lieu']
         );
     }
 }

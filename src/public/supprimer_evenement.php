@@ -12,6 +12,7 @@ $pdo = new PDO(
     "username",
     "password"
 );
+
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // Un artiste supprime ses événements, l'administrateur peut tous les supprimer
@@ -71,7 +72,7 @@ if ($event !== null && $_SERVER["REQUEST_METHOD"] === "POST") {
             <h1><?= $t['event_delete_title'] ?></h1>
 
             <p><strong><?= htmlspecialchars($event->getTitre()) ?></strong>
-                (<?= date('d.m.Y H:i', strtotime($event->getDateEvenement())) ?>,
+                (<?= date('d.m.Y', strtotime($event->getDateEvenement())) ?>,
                 <?= htmlspecialchars($event->getLieu()) ?>, <?= htmlspecialchars($event->getVille()) ?>)</p>
 
             <p><?= $t['event_delete_confirm'] ?></p>

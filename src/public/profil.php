@@ -24,7 +24,7 @@ if (!isset($_SESSION["csrf_token"])) {
 }
 
 // Données actuelles de l'utilisateur
-$stmt = $pdo->prepare("SELECT pseudo, email, bio FROM users WHERE id = :id");
+$stmt = $pdo->prepare("SELECT pseudo, email, bio, role FROM users WHERE id = :id");
 $stmt->bindValue(":id", $userId, PDO::PARAM_INT);
 $stmt->execute();
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -34,6 +34,9 @@ if (!$user) {
     header("Location: deconnexion.php");
     exit;
 }
+
+// Met à jour le rôle, au cas où l'administrateur l'a changé
+$_SESSION["role"] = $user["role"];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $pseudo = trim($_POST["pseudo"] ?? "");
@@ -181,6 +184,14 @@ $groupes = $stmt->fetchAll(PDO::FETCH_COLUMN);
             <?php } ?>
         </section>
     </main>
+
+    <?php if ($auth->hasRole('guest')) { ?>
+        <footer>
+            <form action="demande_artiste.php" method="GET">
+                <button type="submit"><?= $t['profile_artist_request_button'] ?></button>
+            </form>
+        </footer>
+    <?php } ?>
 </body>
 
 </html>

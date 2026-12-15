@@ -8,9 +8,6 @@ class Event {
     private string $dateEvenement;
     private string $ville;
     private string $lieu;
-    private ?string $adresse;
-    private ?string $image;
-    private ?string $lienReservation;
 
     public function __construct(
         ?int $id,
@@ -19,10 +16,7 @@ class Event {
         string $description,
         string $dateEvenement,
         string $ville,
-        string $lieu,
-        ?string $adresse = null,
-        ?string $image = null,
-        ?string $lienReservation = null
+        string $lieu
     ) {
         $this->id = $id;
         $this->idArtiste = $idArtiste;
@@ -31,9 +25,6 @@ class Event {
         $this->dateEvenement = $dateEvenement;
         $this->ville = $ville;
         $this->lieu = $lieu;
-        $this->adresse = $adresse;
-        $this->image = $image;
-        $this->lienReservation = $lienReservation;
     }
 
     public function getId(): ?int {
@@ -62,17 +53,5 @@ class Event {
 
     public function getLieu(): string {
         return $this->lieu;
-    }
-
-    public function getAdresse(): ?string {
-        return $this->adresse;
-    }
-
-    public function getImage(): ?string {
-        return $this->image;
-    }
-
-    public function getLienReservation(): ?string {
-        return $this->lienReservation;
     }
 }

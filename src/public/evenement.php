@@ -117,26 +117,15 @@ if ($event !== null) {
                 </p>
             <?php } ?>
 
-            <?php if ($event->getImage() !== null) { ?>
-                <p><img src="<?= htmlspecialchars($event->getImage()) ?>" alt="<?= htmlspecialchars($event->getTitre()) ?>" width="300"></p>
-            <?php } ?>
-
             <ul>
                 <li><?= $t['event_artist_label'] ?> <?= htmlspecialchars($artiste !== null ? $artiste->getPseudo() : "?") ?></li>
-                <li><?= $t['event_datetime_label'] ?> <?= date('d.m.Y H:i', strtotime($event->getDateEvenement())) ?></li>
+                <li><?= $t['event_date_label'] ?> <?= date('d.m.Y', strtotime($event->getDateEvenement())) ?></li>
                 <li><?= $t['event_place_label'] ?> <?= htmlspecialchars($event->getLieu()) ?></li>
                 <li><?= $t['event_city_label'] ?> <?= htmlspecialchars($event->getVille()) ?></li>
-                <?php if ($event->getAdresse() !== null) { ?>
-                    <li><?= $t['event_address_label'] ?> <?= htmlspecialchars($event->getAdresse()) ?></li>
-                <?php } ?>
             </ul>
 
             <?php if ($event->getDescription() !== "") { ?>
                 <p><?= nl2br(htmlspecialchars($event->getDescription())) ?></p>
-            <?php } ?>
-
-            <?php if ($event->getLienReservation() !== null) { ?>
-                <p><a href="<?= htmlspecialchars($event->getLienReservation()) ?>" target="_blank" rel="noopener"><?= $t['event_ticket_link'] ?></a></p>
             <?php } ?>
 
             <section>

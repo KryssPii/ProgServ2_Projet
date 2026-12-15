@@ -65,7 +65,7 @@ $message = $messages[$_GET["message"] ?? ""] ?? "";
             <table>
                 <tr>
                     <th><?= $t['event_title_label'] ?></th>
-                    <th><?= $t['event_datetime_label'] ?></th>
+                    <th><?= $t['event_date_label'] ?></th>
                     <th><?= $t['event_place_label'] ?></th>
                     <th><?= $t['event_city_label'] ?></th>
                     <th></th>
@@ -73,7 +73,7 @@ $message = $messages[$_GET["message"] ?? ""] ?? "";
                 <?php foreach ($events as $event) { ?>
                     <tr>
                         <td><?= htmlspecialchars($event->getTitre()) ?></td>
-                        <td><?= date('d.m.Y H:i', strtotime($event->getDateEvenement())) ?></td>
+                        <td><?= date('d.m.Y', strtotime($event->getDateEvenement())) ?></td>
                         <td><?= htmlspecialchars($event->getLieu()) ?></td>
                         <td><?= htmlspecialchars($event->getVille()) ?></td>
                         <td>
