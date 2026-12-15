@@ -9,7 +9,8 @@ class EventManager implements EventManagerInterface {
 
     public function add(Event $event): int {
         $statement = $this->pdo->prepare(
-            'INSERT INTO events (id_role, titre, description, date_evenement, ville, lieu) VALUES (?, ?, ?, ?, ?, ?)'
+            'INSERT INTO events (id_role, titre, description, date_evenement, ville, lieu, adresse, image, lien_reservation)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $statement->execute([
             $event->getIdArtiste(),
@@ -17,7 +18,10 @@ class EventManager implements EventManagerInterface {
             $event->getDescription(),
             $event->getDateEvenement(),
             $event->getVille(),
-            $event->getLieu()
+            $event->getLieu(),
+            $event->getAdresse(),
+            $event->getImage(),
+            $event->getLienReservation()
         ]);
 
         return (int) $this->pdo->lastInsertId();
@@ -43,13 +47,31 @@ class EventManager implements EventManagerInterface {
         return $objects;
     }
 
+    /** @return Event[] */
+    public function getByArtiste(int $idArtiste): array {
+        $statement = $this->pdo->prepare(
+            'SELECT * FROM events WHERE id_role = ? ORDER BY date_evenement'
+        );
+        $statement->execute([$idArtiste]);
+        $objects = [];
+
+        foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $objects[] = $this->hydrate($row);
+        }
+
+        return $objects;
+    }
+
     public function update(Event $event): bool {
         if ($event->getId() === null) {
             throw new InvalidArgumentException('Un identifiant est requis pour la modification.');
         }
 
         $statement = $this->pdo->prepare(
-            'UPDATE events SET id_role = ?, titre = ?, description = ?, date_evenement = ?, ville = ?, lieu = ? WHERE id = ?'
+            'UPDATE events
+             SET id_role = ?, titre = ?, description = ?, date_evenement = ?, ville = ?, lieu = ?,
+                 adresse = ?, image = ?, lien_reservation = ?
+             WHERE id = ?'
         );
 
         return $statement->execute([
@@ -59,6 +81,9 @@ class EventManager implements EventManagerInterface {
             $event->getDateEvenement(),
             $event->getVille(),
             $event->getLieu(),
+            $event->getAdresse(),
+            $event->getImage(),
+            $event->getLienReservation(),
             $event->getId()
         ]);
     }
@@ -75,10 +100,13 @@ class EventManager implements EventManagerInterface {
             (int) $row['id'],
             (int) $row['id_role'],
             $row['titre'],
-            $row['description'],
+            $row['description'] ?? '',
             $row['date_evenement'],
             $row['ville'],
-            $row['lieu']
+            $row['lieu'],
+            $row['adresse'],
+            $row['image'],
+            $row['lien_reservation']
         );
     }
 }

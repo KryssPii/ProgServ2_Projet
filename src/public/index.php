@@ -89,6 +89,9 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     <a class="logo" href="/">Proximusic</a>
     <?php if ($isLoggedIn) { ?>
         <a class="btn" href="./profil.php"><?= $t['profile_link'] ?></a>
+        <?php if ($auth->hasRole('artist')) { ?>
+            <a class="btn" href="./mes_evenements.php"><?= $t['my_events_link'] ?></a>
+        <?php } ?>
         <?php if ($isAdmin) { ?>
             <a class="btn" href="./admin.php">Admin</a>
         <?php } ?>
@@ -108,9 +111,18 @@ foreach ($commentManager->getByEvent(1) as $comment) {
     </section>
     <section>
         <h2 id="incomming"><?= $t['home_events_title'] ?></h2>
-        <ul class="events">
-            <li class="event"><span class="event__name">Leo Middea - Jazz Club, Lausanne</span><time class="event__date">11.12.26</time></li>
-        </ul>
+        <?php if (empty($events)) { ?>
+            <p><?= $t['no_result'] ?></p>
+        <?php } else { ?>
+            <ul class="events">
+                <?php foreach ($events as $event) { ?>
+                    <li class="event">
+                        <a class="event__name" href="./evenement.php?id=<?= (int) $event['ID'] ?>"><?= htmlspecialchars($event['Titre'] . ' - ' . $event['Lieu'] . ', ' . $event['Ville']) ?></a>
+                        <time class="event__date" datetime="<?= htmlspecialchars($event['Date']) ?>"><?= date('d.m.y', strtotime($event['Date'])) ?></time>
+                    </li>
+                <?php } ?>
+            </ul>
+        <?php } ?>
     </section>
 </main>
 

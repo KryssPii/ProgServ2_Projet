@@ -8,6 +8,9 @@ interface EventManagerInterface {
     /** @return Event[] */
     public function getAll(): array;
 
+    /** @return Event[] */
+    public function getByArtiste(int $idArtiste): array;
+
     public function update(Event $event): bool;
 
     public function remove(int $id): bool;
