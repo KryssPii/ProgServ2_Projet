@@ -1,0 +1,6 @@
+; Copier en config/database.ini (ignoré par git) et remplir.
+host = xxxx.myd.infomaniak.com
+port = 3306
+dbname = nom_de_la_base
+username = utilisateur
+password = mot_de_passe

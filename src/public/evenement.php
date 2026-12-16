@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/i18n/language.php';
 
 require_once __DIR__ . '/Classes/Event.php';
@@ -15,11 +16,7 @@ require_once __DIR__ . '/Managers/UserManager.php';
 require_once __DIR__ . '/Managers/AuthManager.php';
 require_once __DIR__ . '/event_form.php';
 
-$pdo = new PDO(
-    "mysql:host=mariadb;port=3306;dbname=my_database;charset=utf8mb4",
-    "username",
-    "password"
-);
+$pdo = createPdo();
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $auth = new AuthManager($pdo);
